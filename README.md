@@ -75,11 +75,12 @@ Local dev:  Browser ─► Caddy :8080 ─► SvelteKit :3000 ─► ./data/chor
 |---|---|---|---|
 | Daily | 1 day | 1 | Blue |
 | Weekly | 7 days | 2 | Green |
-| Monthly | 30 days | 3 | Light yellow |
-| Quarterly | 91 days | 4 | Amber |
-| Bi-annual | 182 days | 5 | Purple |
-| Annual | 365 days | 6 | Purple |
-| One-off | ∞ (never recurs) | 7 | Orange |
+| Bi-weekly | 14 days (every two weeks) | 3 | Teal |
+| Monthly | 30 days | 4 | Light yellow |
+| Quarterly | 91 days | 5 | Amber |
+| Bi-annual | 182 days | 6 | Purple |
+| Annual | 365 days | 7 | Purple |
+| One-off | ∞ (never recurs) | 8 | Orange |
 
 > **Open decision:** you specified colors for daily/weekly/monthly, "bi-annually and beyond" as purple, and one-off as orange, which leaves quarterly unassigned. Amber is the placeholder — it sits visually between light yellow and purple. Change the token in `app.css` if you'd rather it be something else.
 
@@ -326,7 +327,7 @@ Each story is one Claude CLI session. Keep them tight.
 - Write `src/lib/server/db/index.ts` — open the database at `DATABASE_PATH`, set `journal_mode = WAL` and `foreign_keys = ON`, export a singleton Drizzle handle.
 - Write `drizzle.config.ts`; generate the initial migration into `drizzle/` and commit it.
 - Run migrations automatically on server startup (in `src/hooks.server.ts` or a module imported by it) so deploys are self-migrating.
-- Write `src/lib/server/frequency.ts` exporting a single `FREQUENCIES` record keyed by `daily | weekly | monthly | quarterly | biannual | annual | one_off`, each with `{ label, intervalDays, sortRank, colorToken }`. `one_off` has `intervalDays: null`.
+- Write `src/lib/server/frequency.ts` exporting a single `FREQUENCIES` record keyed by `daily | weekly | biweekly | monthly | quarterly | biannual | annual | one_off`, each with `{ label, intervalDays, sortRank, colorToken }`. `one_off` has `intervalDays: null`.
 - Add the frequency color custom properties to `src/app.css`.
 - Write `scripts/seed-rooms.ts` — idempotent upsert of: Kitchen, Living Room, Bedroom, Bathroom, Basement, Garage, Yard, Whole House.
 - Add Makefile targets `migrate` and `seed-rooms`.
@@ -440,7 +441,7 @@ Each story is one Claude CLI session. Keep them tight.
 
 **Acceptance Criteria:**
 - [ ] `npm test` passes with all activity-derivation cases green.
-- [ ] Group ordering is Daily → Weekly → Monthly → Quarterly → Bi-annual → Annual → One-off → Inactive.
+- [ ] Group ordering is Daily → Weekly → Bi-weekly → Monthly → Quarterly → Bi-annual → Annual → One-off → Inactive.
 - [ ] A manual query against a hand-seeded database returns the expected grouping (verify via a temporary script or test).
 - [ ] No query executes per-chore inside a loop.
 
@@ -837,7 +838,7 @@ A story is done when every one of its acceptance criteria is checked, and:
 The **project** is done when:
 
 - [ ] Both accounts log in at `https://chores.brandonlocke.xyz`.
-- [ ] Chores render grouped Daily → Weekly → Monthly → Quarterly → Bi-annual → Annual → One-off → Inactive, with correct colors.
+- [ ] Chores render grouped Daily → Weekly → Bi-weekly → Monthly → Quarterly → Bi-annual → Annual → One-off → Inactive, with correct colors.
 - [ ] Every card, active or inactive, has a working performed button that updates the last-performed date.
 - [ ] Frequency, room, and assignee filters work independently and together.
 - [ ] Filtering by a person includes shared "Either" chores.

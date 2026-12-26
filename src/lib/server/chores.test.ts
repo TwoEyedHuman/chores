@@ -142,6 +142,17 @@ describe('getChores', () => {
 		expect(groups[0].key).toBe('daily');
 	});
 
+	it('treats biweekly as every 14 days, grouped between weekly and monthly', () => {
+		const daysAgo = (days: number) => Date.now() - days * 86_400_000;
+		expect(isActive({ frequency: 'biweekly' }, daysAgo(13))).toBe(false);
+		expect(isActive({ frequency: 'biweekly' }, daysAgo(15))).toBe(true);
+
+		seedChore(db, roomId, { title: 'M', frequency: 'monthly' });
+		seedChore(db, roomId, { title: 'B', frequency: 'biweekly' });
+		seedChore(db, roomId, { title: 'W', frequency: 'weekly' });
+		expect(getChores({}, db).map((g) => g.key)).toEqual(['weekly', 'biweekly', 'monthly']);
+	});
+
 	it('filters by frequency', () => {
 		seedChore(db, roomId, { title: 'Daily one', frequency: 'daily' });
 		seedChore(db, roomId, { title: 'Weekly one', frequency: 'weekly' });

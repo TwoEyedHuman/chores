@@ -11,6 +11,12 @@
 		<path d="M5 19c8.5 0 14-5.5 14-15-9.5 0-15 5.5-15 15z" />
 		<path d="M5.5 18.5c2.8-3 5.6-5.8 9-9" />
 	</svg>
+{:else if key === 'biweekly'}
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class={className}>
+		<path d="M12 21v-8" />
+		<path d="M12 13c0-5 3-8 8.5-8 0 5.5-3 8-8.5 8z" />
+		<path d="M12 16c0-4-2.8-6.5-8.5-6.5C3.5 14 6.5 16 12 16z" />
+	</svg>
 {:else if key === 'monthly'}
 	<svg viewBox="0 0 24 24" fill="currentColor" class={className}>
 		<path d="M15.5 3.5a9 9 0 1 0 5 15.6 7.2 7.2 0 0 1-5-15.6z" />
